@@ -2,6 +2,23 @@
 #  Ghostty 配置 — 基于 kitty 配置迁移 + 美化
 # ═══════════════════════════════════════
 
+# -- 主题 --
+theme = Dark+ (resources)
+
+# -- 光标特效 (cursor shaders) --
+# 拖尾：类似 kitty 的 cursor_trail 效果
+custom-shader = shaders/cursor_tail.glsl
+# 波纹：vim 模式切换 (block↔line) 时触发扩散涟漪
+custom-shader = shaders/ripple_cursor.glsl
+# 失焦时保持动画（line 光标失焦变空心方块会冻结特效）
+custom-shader-animation = always
+
+# -- 背景图 + 模糊 --
+background-image = /home/ivan/Downloads/wallpaper/wallhaven-0qy1kd.jpg
+background-image-opacity = 0.15
+background-blur = 20
+background-blur-radius = 30
+
 # -- 窗口 --
 window-padding-x = 10
 window-padding-y = 10
@@ -9,7 +26,7 @@ window-padding-balance = true
 window-decoration = false
 background-opacity = 0.75
 background-opacity-cells = false
-background-blur = false
+background-blur = true
 confirm-close-surface = false
 window-theme = ghostty
 mouse-hide-while-typing = true
@@ -31,7 +48,7 @@ shell-integration = detect
 shell-integration-features = no-cursor
 
 # -- 光标 --
-cursor-style = bar
+cursor-style = block
 cursor-style-blink = true
 
 # -- 滚动 --
@@ -56,31 +73,7 @@ gtk-titlebar-style = native
 linux-cgroup = single-instance
 
 # -- 主题（迁移自 kitty dank-theme） --
-foreground = #e2e2e6
-background = #111416
-cursor-color = #e2e2e6
-cursor-text = #c2c7cf
-selection-foreground = #223241
-selection-background = #b8c8dc
-minimum-contrast = 1.1
-bold-color = #eff7ff
-
-palette = 0=#111416
-palette = 1=#ff729c
-palette = 2=#7cf88c
-palette = 3=#fff772
-palette = 4=#86b8eb
-palette = 5=#274c72
-palette = 6=#9fcbf8
-palette = 7=#eff7ff
-palette = 8=#959ba1
-palette = 9=#ff9fbb
-palette = 10=#a5ffb1
-palette = 11=#fffaa5
-palette = 12=#b1d7ff
-palette = 13=#bedeff
-palette = 14=#d5eaff
-palette = 15=#f8fbff
+theme = Dark+
 
 # -- 快捷键 --
 # Alt+左右切换标签

@@ -1,26 +1,26 @@
 # : Manager [[[
 
 [mgr]
-cwd = { fg = "#b7bab8" }
+cwd = { fg = "#bdc0c6" }
 
 # Find
-find_keyword  = { fg = "#ff5f52", bold = true, italic = true, underline = true }
-find_position = { fg = "#ff5f52", bold = true, italic = true }
+find_keyword  = { fg = "#ff6b5d", bold = true, italic = true, underline = true }
+find_position = { fg = "#ff6b5d", bold = true, italic = true }
 
 # Marker
-marker_copied   = { fg = "#be6958", bg = "#be6958" }
-marker_cut      = { fg = "#7f3e31", bg = "#7f3e31" }
-marker_marked   = { fg = "#ff5f52", bg = "#ff5f52" }
-marker_selected = { fg = "#d08070", bg = "#d08070" }
+marker_copied   = { fg = "#da8500", bg = "#da8500" }
+marker_cut      = { fg = "#744700", bg = "#744700" }
+marker_marked   = { fg = "#ff6b5d", bg = "#ff6b5d" }
+marker_selected = { fg = "#d58a23", bg = "#d58a23" }
 
 # Count
-count_copied   = { fg = "#ffd4cc", bg = "#7f3e31" }
-count_cut      = { fg = "#ffd4cc", bg = "#7f3e31" }
-count_selected = { fg = "#002a22", bg = "#d08070" }
+count_copied   = { fg = "#ffe0c2", bg = "#744700" }
+count_cut      = { fg = "#ffe0c2", bg = "#744700" }
+count_selected = { fg = "#002134", bg = "#d58a23" }
 
 # Border
 border_symbol = "│"
-border_style  = { fg = "#87d5c1" }
+border_style  = { fg = "#8aceff" }
 
 # : ]]]
 
@@ -36,8 +36,8 @@ padding = { open = "█", close = "█" }
 # : Tabs [[[
 
 [tabs]
-active    = { fg = "#55a391", bold = true, bg = "#101413" }
-inactive  = { fg = "#7e9b92", bg = "#101413" }
+active    = { fg = "#3ca3df", bold = true, bg = "#101418" }
+inactive  = { fg = "#7e9eb8", bg = "#101418" }
 sep_inner = { open = "[", close = "]" }
 
 # : ]]]
@@ -47,16 +47,16 @@ sep_inner = { open = "[", close = "]" }
 
 [mode]
 # Mode
-normal_main = { bg = "#55a391", fg = "#002a22", bold = true }
-normal_alt  = { bg = "#3f4946", fg = "#8d9793" }
+normal_main = { bg = "#3ca3df", fg = "#002134", bold = true }
+normal_alt  = { bg = "#3f4850", fg = "#939ca4" }
 
 # Select mode
-select_main = { bg = "#7e9b92", fg = "#011d17", bold = true }
-select_alt  = { bg = "#3f4946", fg = "#8d9793" }
+select_main = { bg = "#7e9eb8", fg = "#001a2a", bold = true }
+select_alt  = { bg = "#3f4850", fg = "#939ca4" }
 
 # Unset mode
-unset_main = { bg = "#d08070", fg = "#360802", bold = true }
-unset_alt  = { bg = "#3f4946", fg = "#8d9793" }
+unset_main = { bg = "#d58a23", fg = "#271400", bold = true }
+unset_alt  = { bg = "#3f4850", fg = "#939ca4" }
 
 # : ]]]
 
@@ -68,16 +68,16 @@ sep_left  = { open = "🭁", close = "🭠" }
 sep_right = { open = "🭁", close = "🭠" }
 
 # Permissions
-perm_type  = { fg = "#384843" }
-perm_write = { fg = "#7e3729" }
-perm_read  = { fg = "#b80e00" }
-perm_exec  = { fg = "#cd8a7c" }
-perm_sep   = { fg = "#00f5d0" }
+perm_type  = { fg = "#385165" }
+perm_write = { fg = "#f0cfa1" }
+perm_read  = { fg = "#c31100" }
+perm_exec  = { fg = "#ffa20e" }
+perm_sep   = { fg = "#18b6ff" }
 
 # Progress
 progress_label  = { bold = true }
-progress_normal = { fg = "#55a391", bg = "#363a38" }
-progress_error  = { fg = "#ff5f52", bg = "#363a38" }
+progress_normal = { fg = "#3ca3df", bg = "#353a3e" }
+progress_error  = { fg = "#ff6b5d", bg = "#353a3e" }
 
 # : ]]]
 
@@ -86,12 +86,12 @@ progress_error  = { fg = "#ff5f52", bg = "#363a38" }
 
 [which]
 cols = 3
-mask = { bg = "#363a38" }
-cand = { fg = "#55a391" }
-rest = { fg = "#002a22" }
-desc = { fg = "#b7bab8" }
+mask = { bg = "#353a3e" }
+cand = { fg = "#3ca3df" }
+rest = { fg = "#002134" }
+desc = { fg = "#bdc0c6" }
 separator = " ▶ "
-separator_style = { fg = "#b7bab8" }
+separator_style = { fg = "#bdc0c6" }
 
 # : ]]]
 
@@ -99,9 +99,9 @@ separator_style = { fg = "#b7bab8" }
 # : Notify [[[
 
 [notify]
-title_info  = { fg = "#d08070" }
-title_warn  = { fg = "#55a391" }
-title_error = { fg = "#ff5f52" }
+title_info  = { fg = "#d58a23" }
+title_warn  = { fg = "#3ca3df" }
+title_error = { fg = "#ff6b5d" }
 
 # : ]]]
 
@@ -109,8 +109,8 @@ title_error = { fg = "#ff5f52" }
 # : Picker [[[
 
 [pick]
-border = { fg = "#55a391" }
-active = { fg = "#d08070", bold = true }
+border = { fg = "#3ca3df" }
+active = { fg = "#d58a23", bold = true }
 inactive = {}
 
 # : ]]]
@@ -119,8 +119,8 @@ inactive = {}
 # : Input [[[
 
 [input]
-border = { fg = "#55a391" }
-value  = { fg = "#b7bab8" }
+border = { fg = "#3ca3df" }
+value  = { fg = "#bdc0c6" }
 
 # : ]]]
 
@@ -128,7 +128,7 @@ value  = { fg = "#b7bab8" }
 # : Completion [[[
 
 [cmp]
-border = { fg = "#55a391", bg = "#002a22" }
+border = { fg = "#3ca3df", bg = "#002134" }
 
 # : ]]]
 
@@ -136,9 +136,9 @@ border = { fg = "#55a391", bg = "#002a22" }
 # : Tasks [[[
 
 [tasks]
-border  = { fg = "#55a391" }
+border  = { fg = "#3ca3df" }
 title   = {}
-hovered = { fg = "#7f3e31", underline = true }
+hovered = { fg = "#744700", underline = true }
 
 # : ]]]
 
@@ -146,9 +146,9 @@ hovered = { fg = "#7f3e31", underline = true }
 # : Help [[[
 
 [help]
-on     = { fg = "#b7bab8" }
-run    = { fg = "#b7bab8" }
-footer = { fg = "#011d17", bg = "#7e9b92" }
+on     = { fg = "#bdc0c6" }
+run    = { fg = "#bdc0c6" }
+footer = { fg = "#001a2a", bg = "#7e9eb8" }
 
 # : ]]]
 
@@ -172,11 +172,11 @@ rules = [
 
     # Special files
     { url = "*", is = "orphan", bg = "#7b0007" },
-    { url = "*", is = "exec", fg = "#ffa297" },
+    { url = "*", is = "exec", fg = "#ffaca3" },
 
     # Fallback
-    { url = "*", fg = "#b7bab8" },
-    { url = "*/", fg = "#87d5c1" },
+    { url = "*", fg = "#bdc0c6" },
+    { url = "*/", fg = "#8aceff" },
 ]
 
 
@@ -189,21 +189,21 @@ rules = [
 # ==========================================
 prepend_conds = [
     # 隐藏的文件夹 (半透明或较暗的颜色)
-    { if = "dir & hidden", text = "", fg = "#d3efe8" },
+    { if = "dir & hidden", text = "", fg = "#f0f9ff" },
     
     # 普通文件夹 - 提到前面来，确保文件夹图标最先被匹配
-    { if = "dir", text = "", fg = "#87d5c1" },
+    { if = "dir", text = "", fg = "#8aceff" },
     
     # 损坏的符号链接 (孤儿) - 使用 Error 色
-    { if = "orphan", text = "󰌌", fg = "#ff5f52" },
+    { if = "orphan", text = "󰌌", fg = "#ff6b5d" },
     # 正常的符号链接 - 使用 Tertiary 固定色
-    { if = "link", text = "󰌷", fg = "#7f3e31" },
+    { if = "link", text = "󰌷", fg = "#744700" },
     
     # 可执行文件 - 【关键修复：必须排除文件夹 (!dir)】
-    { if = "exec & !dir", text = "󰆧", fg = "#7e9b92" },
+    { if = "exec & !dir", text = "󰆧", fg = "#7e9eb8" },
 
     # 普通隐藏文件 (暗淡的文字色)
-    { if = "hidden", text = "󰈙", fg = "#8d9793" },
+    { if = "hidden", text = "󰈙", fg = "#939ca4" },
 ]
 
 # ==========================================
@@ -211,19 +211,19 @@ prepend_conds = [
 # ==========================================
 prepend_dirs = [
     # 使用 Primary 颜色高亮常用主目录
-    { name = "Desktop", text = "", fg = "#55a391" },
-    { name = "Documents", text = "󰈙", fg = "#55a391" },
-    { name = "Downloads", text = "󰇚", fg = "#55a391" },
-    { name = "Pictures", text = "󰉏", fg = "#55a391" },
-    { name = "Music", text = "󰎆", fg = "#55a391" },
-    { name = "Videos", text = "󰕧", fg = "#55a391" },
-    { name = "Public", text = "", fg = "#55a391" },
+    { name = "Desktop", text = "", fg = "#3ca3df" },
+    { name = "Documents", text = "󰈙", fg = "#3ca3df" },
+    { name = "Downloads", text = "󰇚", fg = "#3ca3df" },
+    { name = "Pictures", text = "󰉏", fg = "#3ca3df" },
+    { name = "Music", text = "󰎆", fg = "#3ca3df" },
+    { name = "Videos", text = "󰕧", fg = "#3ca3df" },
+    { name = "Public", text = "", fg = "#3ca3df" },
 
     # 使用 Secondary 颜色标记开发/配置目录
-    { name = ".config", text = "", fg = "#7e9b92" },
-    { name = ".git", text = "󰊢", fg = "#7e9b92" },
-    { name = "Github", text = "󰊢", fg = "#7e9b92" },
-    { name = "src", text = "", fg = "#7e9b92" },
+    { name = ".config", text = "", fg = "#7e9eb8" },
+    { name = ".git", text = "󰊢", fg = "#7e9eb8" },
+    { name = "Github", text = "󰊢", fg = "#7e9eb8" },
+    { name = "src", text = "", fg = "#7e9eb8" },
 ]
 
 # ==========================================
@@ -231,48 +231,48 @@ prepend_dirs = [
 # ==========================================
 prepend_exts = [
     # 图片/媒体 - 使用 Tertiary 颜色 (提供视觉对比)
-    { name = "png", text = "󰉏", fg = "#d08070" },
-    { name = "jpg", text = "󰉏", fg = "#d08070" },
-    { name = "jpeg", text = "󰉏", fg = "#d08070" },
-    { name = "webp", text = "󰉏", fg = "#d08070" },
-    { name = "svg", text = "󰜡", fg = "#d08070" },
-    { name = "mp4", text = "󰕧", fg = "#d08070" },
-    { name = "mkv", text = "󰕧", fg = "#d08070" },
-    { name = "mp3", text = "󰎆", fg = "#d08070" },
-    { name = "flac", text = "󰎆", fg = "#d08070" },
+    { name = "png", text = "󰉏", fg = "#d58a23" },
+    { name = "jpg", text = "󰉏", fg = "#d58a23" },
+    { name = "jpeg", text = "󰉏", fg = "#d58a23" },
+    { name = "webp", text = "󰉏", fg = "#d58a23" },
+    { name = "svg", text = "󰜡", fg = "#d58a23" },
+    { name = "mp4", text = "󰕧", fg = "#d58a23" },
+    { name = "mkv", text = "󰕧", fg = "#d58a23" },
+    { name = "mp3", text = "󰎆", fg = "#d58a23" },
+    { name = "flac", text = "󰎆", fg = "#d58a23" },
 
     # 档案/压缩包 - 使用 Error Container 相关的颜色 (以示区别，或可选 tertiary_fixed)
-    { name = "zip", text = "󰛫", fg = "#62281d" },
-    { name = "tar", text = "󰛫", fg = "#62281d" },
-    { name = "gz", text = "󰛫", fg = "#62281d" },
-    { name = "rar", text = "󰛫", fg = "#62281d" },
-    { name = "7z", text = "󰛫", fg = "#62281d" },
+    { name = "zip", text = "󰛫", fg = "#553200" },
+    { name = "tar", text = "󰛫", fg = "#553200" },
+    { name = "gz", text = "󰛫", fg = "#553200" },
+    { name = "rar", text = "󰛫", fg = "#553200" },
+    { name = "7z", text = "󰛫", fg = "#553200" },
 
     # 常用代码/配置文件 - 使用 Primary 或 On Surface 色
-    { name = "conf", text = "", fg = "#55a391" },
-    { name = "toml", text = "", fg = "#55a391" },
-    { name = "yaml", text = "", fg = "#55a391" },
-    { name = "yml", text = "", fg = "#55a391" },
-    { name = "json", text = "", fg = "#55a391" },
-    { name = "sh", text = "", fg = "#55a391" },
-    { name = "bash", text = "", fg = "#55a391" },
-    { name = "py", text = "", fg = "#55a391" },
-    { name = "rs", text = "", fg = "#55a391" },
-    { name = "c", text = "", fg = "#55a391" },
-    { name = "cpp", text = "", fg = "#55a391" },
-    { name = "md", text = "", fg = "#55a391" },
-    { name = "txt", text = "󰈙", fg = "#b7bab8" },
+    { name = "conf", text = "", fg = "#3ca3df" },
+    { name = "toml", text = "", fg = "#3ca3df" },
+    { name = "yaml", text = "", fg = "#3ca3df" },
+    { name = "yml", text = "", fg = "#3ca3df" },
+    { name = "json", text = "", fg = "#3ca3df" },
+    { name = "sh", text = "", fg = "#3ca3df" },
+    { name = "bash", text = "", fg = "#3ca3df" },
+    { name = "py", text = "", fg = "#3ca3df" },
+    { name = "rs", text = "", fg = "#3ca3df" },
+    { name = "c", text = "", fg = "#3ca3df" },
+    { name = "cpp", text = "", fg = "#3ca3df" },
+    { name = "md", text = "", fg = "#3ca3df" },
+    { name = "txt", text = "󰈙", fg = "#bdc0c6" },
 ]
 
 # ==========================================
 # 4. 预设特定文件名
 # ==========================================
 prepend_files = [
-    { name = "PKGBUILD", text = "", fg = "#55a391" },
-    { name = "README.md", text = "󰂺", fg = "#7e9b92" },
-    { name = "Makefile", text = "", fg = "#7e9b92" },
-    { name = ".bashrc", text = "", fg = "#7e9b92" },
-    { name = ".zshrc", text = "", fg = "#7e9b92" },
+    { name = "PKGBUILD", text = "", fg = "#3ca3df" },
+    { name = "README.md", text = "󰂺", fg = "#7e9eb8" },
+    { name = "Makefile", text = "", fg = "#7e9eb8" },
+    { name = ".bashrc", text = "", fg = "#7e9eb8" },
+    { name = ".zshrc", text = "", fg = "#7e9eb8" },
 ]
 
 # : ]]]

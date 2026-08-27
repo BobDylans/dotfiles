@@ -6,8 +6,8 @@
     "width": 25,
     // "height":20,
     "color":{
-      "1":"#55a391",
-      "2":"#55a391"
+      "1":"#3ca3df",
+      "2":"#3ca3df"
     },
     "padding": {
       "top": 1, // Top padding
@@ -18,9 +18,9 @@
   "display": {
     "separator": " ", // Separator between keys and values
     "color": {
-      //"keys": "#7e9b92", // Key color module名字的颜色
-      "title": "#8d9793", // Title color 主机名的颜色
-      "output": "#8d9793"
+      //"keys": "#7e9eb8", // Key color module名字的颜色
+      "title": "#939ca4", // Title color 主机名的颜色
+      "output": "#939ca4"
     },
   },
   "modules": [
@@ -30,108 +30,108 @@
       "key": "OS", //module名字的显示
       // "keyColor": "#00ff00",      //module名字颜色
       // "format": "{name} {version}",    //具体内容
-      "keyColor": "#55a391",
+      "keyColor": "#3ca3df",
    
     },
     {
       "type": "kernel",
       "key": " ├   KER ",
-      "keyColor": "#55a391",
+      "keyColor": "#3ca3df",
 
     },
     {
       "type": "packages",
       "key": " ├   PAK ",
       "format": "{all}",
-      "keyColor": "#55a391",
+      "keyColor": "#3ca3df",
     },
     {
       "type": "command",
       "key": " ├   AGE ",
       "text": "birth_install=$(stat -c %W / 2>/dev/null || stat -f %B /); current=$(date +%s); days_difference=$(( (current - birth_install) / 86400 )); echo $days_difference days",
-      "keyColor": "#55a391",
+      "keyColor": "#3ca3df",
     },
     {
       "type": "title",
       "key": " └   USR ",
-      "keyColor": "#55a391",
+      "keyColor": "#3ca3df",
     },
     "break",
     "break",
     {
       "type": "wm",
       "key": "WM",
-      "keyColor": "#d08070",
+      "keyColor": "#d58a23",
    },
     {
       "type": "de",
       "key": " ├ 󱈹  DES ",
-      "keyColor": "#d08070",
-     //"outputColor": "#62281d"
+      "keyColor": "#d58a23",
+     //"outputColor": "#553200"
     },
     {
       "type": "shell",
       "key": " ├   SHE ",
-      "keyColor": "#d08070",
-      //"outputColor": "#62281d"
+      "keyColor": "#d58a23",
+      //"outputColor": "#553200"
     },
     {
       "type": "terminal",
       "key": " ├   TER ",
-      "keyColor": "#d08070",
-      //"outputColor": "#62281d"
+      "keyColor": "#d58a23",
+      //"outputColor": "#553200"
     },
     {
       "type": "terminalfont",
       "key": " └   TFO ",
-      "keyColor": "#d08070",
-      //"outputColor": "#62281d"
+      "keyColor": "#d58a23",
+      //"outputColor": "#553200"
     },
     "break",
     "break",
     {
       "type": "host",
       "key": "PC ",
-      "keyColor": "#3b564f",
-      //"outputColor": "#243f38"
+      "keyColor": "#34546b",
+      //"outputColor": "#1c3d53"
     },
     {
       "type": "cpu",
       "key": " ├   CPU ",
-      "keyColor": "#3b564f",
-      //"outputColor": "#243f38"
+      "keyColor": "#34546b",
+      //"outputColor": "#1c3d53"
     },
     {
       "type": "memory",
       "key": " ├   MEM ",
-      "keyColor": "#3b564f",
-      //"outputColor": "#243f38"
+      "keyColor": "#34546b",
+      //"outputColor": "#1c3d53"
     },
     {
       "type": "swap",
       "key": " ├   SWP ",
-      "keyColor": "#3b564f",
-      //"outputColor": "#243f38"
+      "keyColor": "#34546b",
+      //"outputColor": "#1c3d53"
     },
     {
       "type": "gpu",
       "key": " ├ 󰢮  GPU ",
       "format": "{1} {2}",
-      "keyColor": "#3b564f",
-      //"outputColor": "#243f38"
+      "keyColor": "#34546b",
+      //"outputColor": "#1c3d53"
     },
     {
       "type": "display",
       "key": " ├   MON ",
       "format": "{name} {width}x{height}@{refresh-rate} ",
-      "keyColor": "#3b564f",
-      //"outputColor": "#243f38"
+      "keyColor": "#34546b",
+      //"outputColor": "#1c3d53"
     },
     {
       "type": "disk",
       "key": " └ 󰋊  DIS ",
-      "keyColor": "#3b564f",
-      //"outputColor": "#243f38"
+      "keyColor": "#34546b",
+      //"outputColor": "#1c3d53"
     },
     "break",
     "break",
