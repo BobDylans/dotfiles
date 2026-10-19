@@ -64,7 +64,7 @@
           "contextFormat": "percent",
           "contextGauge": false,
           "showSessionName": true,
-          "showTimer": false,
+          "showTimer": true,
           "showCost": false,
           "showGit": true,
           "contextThresholds": {
@@ -142,7 +142,7 @@
           "responsive": true,
           "compactFormat": "$cwd$wrap(in $session_name)$wrap(on $git_branch) $git_status$wrap$context$wrap_sep$tokens",
           "compactMaxLines": 2,
-          "separator": "pipe",
+          "separator": "chevron",
           "contextStyle": "gauge",
           "contextThresholds": {
             "warning": 70,

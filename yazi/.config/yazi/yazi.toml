@@ -1,13 +1,73 @@
-# yazi opener 配置
-# 关键：run 用 %s 占位符（yazi 替换为文件路径），不是 shell 的 $@
+# Yazi opener 配置
 [opener]
 
-# 打开文件：用 nvim（%s = 文件路径）
+# 未匹配的文件交给系统默认程序
 open = [
+	{ run = 'xdg-open %s', orphan = true, desc = "Open with default application", for = "unix" },
+]
+
+# 常见文本和代码文件：用 Neovim 打开
+edit = [
 	{ run = 'nvim %s', block = true, desc = "Open with nvim", for = "unix" },
 ]
 
-# 编辑文件：用 nvim
-edit = [
-	{ run = 'nvim %s', block = true, desc = "Edit with nvim", for = "unix" },
+# PDF：用 Google Chrome 打开
+pdf = [
+	{ run = 'google-chrome %s', orphan = true, desc = "Open with Google Chrome", for = "unix" },
+]
+
+# 需要图形化编辑时可手动选择 VS Code
+code = [
+	{ run = 'code %s', orphan = true, desc = "Open with VS Code", for = "unix" },
+]
+
+[open]
+rules = [
+	# PDF 使用 Chrome
+	{ url = "*.pdf", use = "pdf" },
+
+	# 常见文本和代码文件使用 Neovim
+	{ url = "*.txt", use = ["edit", "code"] },
+	{ url = "*.md", use = ["edit", "code"] },
+	{ url = "*.markdown", use = ["edit", "code"] },
+	{ url = "*.rst", use = ["edit", "code"] },
+	{ url = "*.json", use = ["edit", "code"] },
+	{ url = "*.jsonc", use = ["edit", "code"] },
+	{ url = "*.yaml", use = ["edit", "code"] },
+	{ url = "*.yml", use = ["edit", "code"] },
+	{ url = "*.toml", use = ["edit", "code"] },
+	{ url = "*.ini", use = ["edit", "code"] },
+	{ url = "*.conf", use = ["edit", "code"] },
+	{ url = "*.xml", use = ["edit", "code"] },
+	{ url = "*.html", use = ["edit", "code"] },
+	{ url = "*.css", use = ["edit", "code"] },
+	{ url = "*.scss", use = ["edit", "code"] },
+	{ url = "*.js", use = ["edit", "code"] },
+	{ url = "*.jsx", use = ["edit", "code"] },
+	{ url = "*.ts", use = ["edit", "code"] },
+	{ url = "*.tsx", use = ["edit", "code"] },
+	{ url = "*.vue", use = ["edit", "code"] },
+	{ url = "*.svelte", use = ["edit", "code"] },
+	{ url = "*.py", use = ["edit", "code"] },
+	{ url = "*.rb", use = ["edit", "code"] },
+	{ url = "*.php", use = ["edit", "code"] },
+	{ url = "*.java", use = ["edit", "code"] },
+	{ url = "*.kt", use = ["edit", "code"] },
+	{ url = "*.c", use = ["edit", "code"] },
+	{ url = "*.h", use = ["edit", "code"] },
+	{ url = "*.cpp", use = ["edit", "code"] },
+	{ url = "*.hpp", use = ["edit", "code"] },
+	{ url = "*.rs", use = ["edit", "code"] },
+	{ url = "*.go", use = ["edit", "code"] },
+	{ url = "*.lua", use = ["edit", "code"] },
+	{ url = "*.vim", use = ["edit", "code"] },
+	{ url = "*.sh", use = ["edit", "code"] },
+	{ url = "*.fish", use = ["edit", "code"] },
+	{ url = "*.sql", use = ["edit", "code"] },
+
+	# 没有扩展名但被识别为文本的文件（如 LICENSE、Makefile）
+	{ mime = "text/*", use = ["edit", "code"] },
+
+	# 其他文件使用系统默认程序
+	{ mime = "*", use = "open" },
 ]

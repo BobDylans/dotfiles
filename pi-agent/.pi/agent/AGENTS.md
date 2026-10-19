@@ -25,10 +25,11 @@
 
 细节按需加载（SKILL.md），本文件不重复。
 
-## OCR（图片文字提取）
+## 图片
 
-上传图片需要提取文字时：
+模型可直接读图：用 `read` 读图片路径就会把图像作为附件交给你，**不需要先 OCR**。截图、UI 稿、报错截图、图表一律直接读。
 
-- **首选 RapidOCR**（中文准确率高）：
+- **要逐字精确文本**（长段落、代码、表格数字、批量图片）才走 OCR，模型转述会有误差。首选 RapidOCR（中文准确率高）：
   `~/.local/share/pipx/venvs/rapidocr/bin/python3 -c "from rapidocr import RapidOCR; ocr=RapidOCR(); [print(t) for t in ocr('图片.png').txts]"`
-- 备用：`rapidocr -img 图片.png -word`（输出含数组）；Tesseract `tesseract 图片.png stdout -l chi_sim+eng`（中文乱码多，不推荐）
+- 备用：`rapidocr -img 图片.png -word`；Tesseract `tesseract 图片.png stdout -l chi_sim+eng`（中文乱码多，不推荐）
+- 若 `read` 仍返回 `Current model does not support images`，先查 `~/.pi/agent/models.json` 里该模型的 `input` 是否含 `"image"`（pi 据此决定发不发图）。已实测：**deepseek-v4-flash 真能看图**（`input` 已加 `"image"`）；**deepseek-v4-pro 不能**，上游会把图换成 `[Unsupported Image]`，且 HTTP 仍返回 200 不报错，光看状态码验不出来。

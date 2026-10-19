@@ -52,5 +52,8 @@
 	process = git-lfs filter-process
 [http]
 	proxy = http://127.0.0.1:7890
+	version = HTTP/1.1
+	lowSpeedLimit = 0
+	lowSpeedTime = 999999
 [https]
 	proxy = http://127.0.0.1:7890

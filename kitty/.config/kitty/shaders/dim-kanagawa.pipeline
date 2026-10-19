@@ -1,0 +1,10 @@
+# 由内置 dim-inactive-windows 派生：只把非活动 pane 的保留亮度从 30% 提到 38%
+# 压暗目标仍是黑色——#181616 的 linear RGB 只有 0.0091，改成主题底色肉眼无差别
+startgroup
+    # 静态效果，只在活动窗口变化时重绘
+    animation_step 0
+    var float INACTIVE_DIM = 0.38
+    var bool DIM_CENTRAL_AREA_ONLY = true
+    var bool INCLUDE_WINDOW_PADDING = true
+    shaders focus-highlight
+endgroup

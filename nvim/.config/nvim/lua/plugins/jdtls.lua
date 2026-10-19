@@ -1,5 +1,17 @@
 return {
   "mfussenegger/nvim-jdtls",
+  init = function()
+    -- jdtls 在 Maven 导入完成前就发出 ServiceReady，nvim-jdtls 此时查
+    -- org.eclipse.jdt.ls.core.sourcePaths 必然拿到 code 969
+    -- （"<项目名> does not exist"），只是拿不到路径、不影响 Java 功能，屏蔽这条噪音通知。
+    local notify = vim.notify
+    vim.notify = function(msg, level, opts)
+      if type(msg) == "string" and msg:find("Couldn't retrieve source path settings", 1, true) then
+        return
+      end
+      return notify(msg, level, opts)
+    end
+  end,
   opts = function(_, opts)
     -- 使用 Java 21 运行 jdtls
     vim.list_extend(opts.cmd, {

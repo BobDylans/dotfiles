@@ -10,9 +10,9 @@ set -gx GITHUB_PAT_TOKEN (gh auth token 2>/dev/null)
 oh-my-posh init fish --config /usr/share/oh-my-posh/themes/the-unnamed.omp.json | source
 zoxide init fish --cmd cd | source
 # 111
-function y
+function yazi
 	set tmp (mktemp -t "yazi-cwd.XXXXXX")
-	yazi $argv --cwd-file="$tmp"
+	command yazi $argv --cwd-file="$tmp"
 	if read -z cwd < "$tmp"; and [ -n "$cwd" ]; and [ "$cwd" != "$PWD" ]
 		builtin cd -- "$cwd"
 	end
@@ -47,12 +47,26 @@ function raw
 	command ~/.local/bin/random-anime-wallpaper-dms $argv
 end
 
+# ─── yay 默认走 7890 代理（代理没启动时自动直连）───
+function yay
+	set -l proxy http://127.0.0.1:7890
+	if not ss -ltn 2>/dev/null | grep -q "127.0.0.1:7890"
+		set proxy ""
+	end
+	set -lx HTTP_PROXY $proxy
+	set -lx HTTPS_PROXY $proxy
+	set -lx ALL_PROXY $proxy
+	set -lx NO_PROXY localhost,127.0.0.1,npmmirror.com,mirrors.ustc.edu.cn,mirrors.tuna.tsinghua.edu.cn,mirrors.hit.edu.cn,repo.huaweicloud.com
+	test -n "$proxy"; or set -e HTTP_PROXY HTTPS_PROXY ALL_PROXY NO_PROXY
+	command yay $argv
+end
+
 function 安装
-	command yay -S $argv
+	yay -S $argv
 end
 
 function 卸载
-	command yay -Rns $argv
+	yay -Rns $argv
 end 
 
 
@@ -110,12 +124,16 @@ end
 # archlinux-java 别名
 alias archJava='archlinux-java'
 
+# lazygit
+alias gg lazygit
+
 # ─── nvim 双配置切换 ───
 # nvim        → LazyVim（默认，日常使用）
 # nvim-mini   → 精简版（快速编辑/服务器）
 alias nvim-mini 'NVIM_APPNAME=nvim-mini nvim'
 
 # ─── fff 禁用 home 目录索引（避免大目录扫描消耗资源）───
+# 单次按需开启（仅在 $HOME 下建索引时用）：FFF_ENABLE_HOME_SCAN=1 pi
 set -gx FFF_ENABLE_HOME_SCAN 0
 
 # ─── 编辑器：yazi 等工具用 $EDITOR 打开文件 ───

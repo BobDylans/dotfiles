@@ -1,0 +1,13 @@
+# 由内置 pond-ripple 派生：波幅更浅、波峰更宽、扩散更慢，淡出用 ease-out
+# 原默认值 AMPLITUDE 0.010 / WAVE_WIDTH 0.055 / WAVE_FREQUENCY 14 / WAVE_SPEED 0.45 / 1500ms linear
+startgroup
+    animation_start pointer-left-button-press
+    animation_stop 1100
+    animation_curve ease-out
+    animation_step 16
+    var float AMPLITUDE = 0.006
+    var float WAVE_WIDTH = 0.085
+    var float WAVE_FREQUENCY = 11.0
+    var float WAVE_SPEED = 0.35
+    shaders pond-ripple
+endgroup
