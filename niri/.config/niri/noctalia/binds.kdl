@@ -1,0 +1,235 @@
+// Noctalia 键位（完整版，与 DMS 对齐）
+// 原则：niri 窗口管理键原样保留（和 shell 无关）
+//       DMS ipc 调用换成 Noctalia 等价命令
+//       独立脚本（截图/侧边栏/nirius 等）原样保留
+
+binds {
+    // =========================================================
+    // 第一部分：核心快捷键（niri 窗口管理 + 应用启动）
+    // =========================================================
+
+    // 显示快捷键教程
+    Mod+Shift+Slash hotkey-overlay-title="快捷键教程" { spawn "~/.config/niri/scripts/niri-binds"; }
+
+    Mod+F1 hotkey-overlay-title="开关输入法" { spawn-sh "pkill fcitx5 || fcitx5"; }
+    Mod+F2 hotkey-overlay-title="设置" { spawn-sh "noctalia msg settings-toggle"; }
+    Mod+F3 hotkey-overlay-title="录屏" { spawn "shorin-screenrec-menu"; }
+    Mod+F5 hotkey-overlay-title="快速存档" { spawn "quicksave"; }
+    Mod+F8 hotkey-overlay-title="快速读档" { spawn "quickload"; }
+
+    // 临时浮动终端（scratchpad）
+    Mod+Slash hotkey-overlay-title="临时终端" { spawn "niri-scratchpad" "target" "--spawn" "kitty --class quickterminal" "appid" "quickterminal"; }
+    Mod+B hotkey-overlay-title="浏览器" { spawn "firefox"; }
+    Mod+Alt+O hotkey-overlay-title="AI助手 opencode" { spawn "kitty" "--class" "opencode" "-e" "opencode"; }
+
+    Mod+T hotkey-overlay-title="共享终端" { spawn "kitty" "--single-instance"; }
+    Mod+Return hotkey-overlay-title="独立终端" { spawn "kitty"; }
+    Mod+P hotkey-overlay-title="提取窗口信息" { spawn "~/.config/niri/scripts/niri-pick" "focus"; }
+    Mod+E hotkey-overlay-title="文件管理器" { spawn-sh "thunar || env GSK_RENDERER=gl nautilus --new-window"; }
+    Mod+Alt+E hotkey-overlay-title=null { spawn "env" "GSK_RENDERER=gl" "nautilus" "--new-window"; }
+
+    // Noctalia 启动器（DMS: spotlight toggle）
+    Mod+Z hotkey-overlay-title="启动器" { spawn-sh "noctalia msg panel-toggle launcher || fuzzel"; }
+    // Noctalia 壁纸（DMS: dankdash wallpaper）
+    Mod+Alt+W hotkey-overlay-title="壁纸" { spawn-sh "noctalia msg panel-toggle wallpaper"; }
+    Mod+Y hotkey-overlay-title="壁纸浏览" { spawn-sh "noctalia msg panel-toggle wallpaper"; }
+    // 随机下载壁纸（独立脚本，原样保留）
+    Mod+Shift+F10 hotkey-overlay-title="随机下载壁纸" { spawn "~/.local/bin/random-anime-wallpaper-dms"; }
+
+    Mod+O hotkey-overlay-title="Ghostty" repeat=false { spawn "ghostty"; }
+    Mod+G hotkey-overlay-title="总览" repeat=false { toggle-overview; }
+    Mod+Q hotkey-overlay-title="关闭窗口" repeat=false { close-window; }
+    Alt+F4 hotkey-overlay-title="强制杀死窗口" repeat=false { spawn "~/.config/niri/scripts/niri-force-kill-window"; }
+    Alt+Shift+F4 hotkey-overlay-title="杀死窗口树" repeat=false { spawn "~/.config/niri/scripts/niri-force-kill-window" "-f"; }
+
+    // niri-sidebar 扩展
+    Mod+Alt+S hotkey-overlay-title="收起窗口到侧边栏" { spawn "niri-sidebar" "toggle-window"; }
+    Mod+M hotkey-overlay-title="收起窗口到侧边栏" { spawn "niri-sidebar" "toggle-window"; }
+    Mod+Alt+Z hotkey-overlay-title="展开/收起侧边栏" { spawn "niri-sidebar" "toggle-visibility"; }
+    Mod+Alt+X hotkey-overlay-title=null { spawn "niri-sidebar" "flip"; }
+    Mod+Alt+R hotkey-overlay-title="重置侧边栏" { spawn "niri-sidebar" "reorder"; }
+
+    // nirius 集成（窗口跟随）
+    Mod+Ctrl+G hotkey-overlay-title="切换跟随模式" { spawn "nirius" "toggle-follow-mode"; }
+    Mod+Shift+Q hotkey-overlay-title="聚焦QQ" { spawn "nirius" "focus" "--app-id" "QQ"; }
+    Mod+Alt+Q hotkey-overlay-title="聚焦微信" { spawn "nirius" "focus" "--app-id" "wechat"; }
+
+    Mod+MouseMiddle { close-window; }
+
+    // ─── 窗口聚焦 ───
+    Mod+Left { focus-column-left; }
+    Mod+Down { focus-window-down; }
+    Mod+Up { focus-window-up; }
+    Mod+Right { focus-column-right; }
+    Mod+H { focus-column-left; }
+    Mod+J { focus-window-down; }
+    Mod+K { focus-window-up; }
+    Mod+L { focus-column-right; }
+
+    // ─── 移动列/窗口 ───
+    Mod+Ctrl+Left { move-column-left; }
+    Mod+Ctrl+Right { move-column-right; }
+    Mod+Ctrl+H { move-column-left; }
+    Mod+Ctrl+J { move-window-down; }
+    Mod+Ctrl+K { move-window-up; }
+    Mod+Ctrl+L { move-column-right; }
+    Mod+Ctrl+A { move-column-left; }
+    Mod+Ctrl+D { move-column-right; }
+    Mod+S { move-window-down; }
+    Mod+W { move-window-up; }
+
+    Mod+Home { focus-column-first; }
+    Mod+End { focus-column-last; }
+    Mod+Ctrl+Home { move-column-to-first; }
+    Mod+Ctrl+End { move-column-to-last; }
+
+    // ─── 显示器/工作区聚焦 ───
+    Mod+Shift+Left { focus-monitor-left; }
+    Mod+Shift+Down { focus-workspace-down; }
+    Mod+Shift+Up { focus-workspace-up; }
+    Mod+Shift+Right { focus-monitor-right; }
+    Mod+Shift+H { focus-monitor-left; }
+    Mod+Shift+J { focus-monitor-down; }
+    Mod+Shift+K { focus-monitor-up; }
+    Mod+Shift+L { focus-monitor-right; }
+
+    // ─── 跨显示器移动 ───
+    Mod+Shift+Ctrl+Left { move-column-to-monitor-left; }
+    Mod+Shift+Ctrl+Down { move-column-to-workspace-down; }
+    Mod+Shift+Ctrl+Up { move-column-to-workspace-up; }
+    Mod+Shift+Ctrl+Right { move-column-to-monitor-right; }
+    Mod+Shift+Ctrl+H { move-column-to-monitor-left; }
+    Mod+Shift+Ctrl+J { move-column-to-monitor-down; }
+    Mod+Shift+Ctrl+K { move-column-to-monitor-up; }
+    Mod+Shift+Ctrl+L { move-column-to-monitor-right; }
+    Mod+Shift+Ctrl+A { move-column-to-monitor-left; }
+    Mod+Shift+Ctrl+S { move-column-to-monitor-down; }
+    Mod+Shift+Ctrl+W { move-column-to-monitor-up; }
+    Mod+Shift+Ctrl+D { move-column-to-monitor-right; }
+
+    // ─── 移动整个工作区 ───
+    Mod+Shift+Alt+W { move-workspace-to-monitor-up; }
+    Mod+Shift+Alt+S { move-workspace-to-monitor-down; }
+    Mod+Shift+Alt+D { move-workspace-to-monitor-right; }
+    Mod+Shift+Alt+A { move-workspace-to-monitor-left; }
+    Mod+Shift+Alt+K { move-workspace-to-monitor-up; }
+    Mod+Shift+Alt+J { move-workspace-to-monitor-down; }
+    Mod+Shift+Alt+L { move-workspace-to-monitor-right; }
+    Mod+Shift+Alt+H { move-workspace-to-monitor-left; }
+    Mod+Shift+Alt+Up { move-workspace-to-monitor-up; }
+    Mod+Shift+Alt+Down { move-workspace-to-monitor-down; }
+    Mod+Shift+Alt+Right { move-workspace-to-monitor-right; }
+    Mod+Shift+Alt+Left { move-workspace-to-monitor-left; }
+
+    // ─── 滚轮 ───
+    Mod+Shift+WheelScrollDown cooldown-ms=150 { focus-workspace-down; }
+    Mod+Shift+WheelScrollUp cooldown-ms=150 { focus-workspace-up; }
+    Mod+Ctrl+Shift+WheelScrollDown cooldown-ms=150 { move-column-to-workspace-down; }
+    Mod+Ctrl+Shift+WheelScrollUp cooldown-ms=150 { move-column-to-workspace-up; }
+    Mod+WheelScrollDown hotkey-overlay-title="滚轮切换聚焦" { focus-column-right; }
+    Mod+WheelScrollUp { focus-column-left; }
+    Mod+Ctrl+WheelScrollDown { move-column-right; }
+    Mod+Ctrl+WheelScrollUp { move-column-left; }
+
+    // ─── 窗口合并/踢出 ───
+    Mod+BracketLeft { consume-or-expel-window-left; }
+    Mod+BracketRight { consume-or-expel-window-right; }
+    Mod+A hotkey-overlay-title="向左移动窗口" { consume-or-expel-window-left; }
+    Mod+D hotkey-overlay-title="向右移动窗口" { consume-or-expel-window-right; }
+    Mod+Comma { consume-window-into-column; }
+    Mod+Period { expel-window-from-column; }
+    Mod+Shift+A { consume-window-into-column; }
+    Mod+Shift+D { expel-window-from-column; }
+
+    Mod+Shift+X { toggle-column-tabbed-display; }
+    Mod+MouseForward { focus-window-up; }
+    Mod+MouseBack { focus-window-down; }
+
+    // ─── 窗口尺寸 ───
+    Mod+R hotkey-overlay-title="切换宽度" { switch-preset-column-width; }
+    Mod+Shift+R { switch-preset-window-height; }
+    Mod+Ctrl+R { reset-window-height; }
+    Mod+F hotkey-overlay-title="最大化" { maximize-column; }
+    Mod+Alt+F hotkey-overlay-title="全屏" { fullscreen-window; }
+    Mod+Ctrl+F { expand-column-to-available-width; }
+    Mod+C { center-column; }
+    Mod+Ctrl+C { center-visible-columns; }
+    Mod+Minus { set-column-width "-5%"; }
+    Mod+Equal { set-column-width "+5%"; }
+    Mod+Shift+Minus { set-window-height "-5%"; }
+    Mod+Shift+Equal { set-window-height "+5%"; }
+
+    // ─── 浮动 ───
+    Mod+V hotkey-overlay-title="切换浮动" { toggle-window-floating; }
+    Mod+Shift+V { switch-focus-between-floating-and-tiling; }
+    Mod+N hotkey-overlay-title="切换浮动聚焦" { switch-focus-between-floating-and-tiling; }
+    Alt+grave { switch-focus-between-floating-and-tiling; }
+    Mod+Alt+N { switch-focus-between-floating-and-tiling; }
+
+    // ─── 截图 ───
+    Mod+Shift+S hotkey-overlay-title="选区截图" { spawn-sh "niri msg action screenshot --show-pointer false && pkill -f -USR1 screenshot-sound.sh"; }
+    Mod+Alt+Ctrl+A hotkey-overlay-title="窗口截图" { spawn-sh "niri msg action screenshot-window && pkill -f -USR1 screenshot-sound.sh"; }
+    Mod+Alt+Ctrl+Shift+A hotkey-overlay-title="显示器截图" { spawn-sh "niri msg action screenshot-screen --show-pointer false && pkill -f -USR1 screenshot-sound.sh"; }
+    Print hotkey-overlay-title=null { spawn-sh "niri msg action screenshot --show-pointer false && pkill -f -USR1 screenshot-sound.sh"; }
+    Ctrl+Print hotkey-overlay-title=null { spawn-sh "niri msg action screenshot-window --show-pointer false && pkill -f -USR1 screenshot-sound.sh"; }
+    Shift+Print hotkey-overlay-title=null { spawn-sh "niri msg action screenshot-screen --show-pointer false && pkill -f -USR1 screenshot-sound.sh"; }
+    Mod+Alt+A hotkey-overlay-title="编辑截图" { spawn-sh "wl-paste | satty -f -"; }
+
+    Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
+    Mod+Shift+E hotkey-overlay-title="退出niri" { quit; }
+
+    // =========================================================
+    // 第二部分：Noctalia 特有功能（替代 DMS ipc）
+    // =========================================================
+
+    // 电源/会话菜单（DMS: powermenu toggle）
+    Super+X hotkey-overlay-title="电源菜单" { spawn-sh "noctalia msg panel-toggle session"; }
+    // 剪贴板（DMS: clipboard toggle）
+    Mod+Alt+V hotkey-overlay-title="剪贴板" { spawn-sh "noctalia msg panel-toggle clipboard"; }
+    // 记事本（DMS: notepad toggle）—— Noctalia 无直接等价，保留键位暂映射到剪贴板
+    Mod+Shift+N hotkey-overlay-title="记事本" { spawn-sh "noctalia msg panel-toggle clipboard"; }
+    // 任务管理器（DMS: processlist focusOrToggle）—— 映射到 Noctalia 设置的系统监视器
+    Ctrl+Alt+Delete hotkey-overlay-title="任务管理器" { spawn "btop"; }
+    // 窗口规则（DMS: window-rules toggle）—— Noctalia 无等价，暂映射到设置
+    Mod+Shift+W hotkey-overlay-title="窗口规则" { spawn-sh "noctalia msg settings-toggle"; }
+
+    // ─── 媒体/亮度（Noctalia msg）───
+    XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "noctalia msg volume-up"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn-sh "noctalia msg volume-down"; }
+    XF86AudioMute allow-when-locked=true { spawn-sh "noctalia msg volume-mute"; }
+    XF86AudioMicMute allow-when-locked=true { spawn-sh "noctalia msg mic-mute"; }
+    XF86AudioPause allow-when-locked=true { spawn-sh "noctalia msg media toggle"; }
+    XF86AudioPlay allow-when-locked=true { spawn-sh "noctalia msg media toggle"; }
+    XF86AudioPrev allow-when-locked=true { spawn-sh "noctalia msg media previous"; }
+    XF86AudioNext allow-when-locked=true { spawn-sh "noctalia msg media next"; }
+    Ctrl+XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "noctalia msg volume-up"; }
+    Ctrl+XF86AudioLowerVolume allow-when-locked=true { spawn-sh "noctalia msg volume-down"; }
+    XF86MonBrightnessUp allow-when-locked=true { spawn-sh "noctalia msg brightness-up"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn-sh "noctalia msg brightness-down"; }
+
+    // ─── 数字工作区 ───
+    Mod+1 { focus-workspace 1; }
+    Mod+2 { focus-workspace 2; }
+    Mod+3 { focus-workspace 3; }
+    Mod+4 { focus-workspace 4; }
+    Mod+5 { focus-workspace 5; }
+    Mod+6 { focus-workspace 6; }
+    Mod+7 { focus-workspace 7; }
+    Mod+8 { focus-workspace 8; }
+    Mod+9 { focus-workspace 9; }
+    Mod+Ctrl+1 { move-column-to-workspace 1; }
+    Mod+Ctrl+2 { move-column-to-workspace 2; }
+    Mod+Ctrl+3 { move-column-to-workspace 3; }
+    Mod+Ctrl+4 { move-column-to-workspace 4; }
+    Mod+Ctrl+5 { move-column-to-workspace 5; }
+    Mod+Ctrl+6 { move-column-to-workspace 6; }
+    Mod+Ctrl+7 { move-column-to-workspace 7; }
+    Mod+Ctrl+8 { move-column-to-workspace 8; }
+    Mod+Ctrl+9 { move-column-to-workspace 9; }
+
+    // ─── 备用键 ───
+    XF86Launch1 { screenshot; }
+    Ctrl+XF86Launch1 { screenshot-screen; }
+    Alt+XF86Launch1 { screenshot-window; }
+    Mod+Shift+P { power-off-monitors; }
+}

@@ -1,0 +1,67 @@
+{
+  "lockfileVersion": 1,
+  "plugins": {
+    "archUpdates": {
+      "repo": "https://github.com/hbouttev/dms-arch-updates",
+      "commit": "ccb440a4696855b9d0b7f2a03554a295c3e5197c"
+    },
+    "audioFx": {
+      "repo": "https://github.com/satoshoe-dev/dms-audiofx",
+      "commit": "c873bacf76e86e3c642b99262e612a77edf93480"
+    },
+    "clashVerge": {
+      "repo": "https://github.com/smithyyang/dms-clash-verge-plugin",
+      "commit": "c3f342580950a82e5caa7dddaed94ea4774f76c8"
+    },
+    "dankBatteryAlerts": {
+      "repo": "https://github.com/AvengeMedia/dms-plugins",
+      "path": "DankBatteryAlerts",
+      "commit": "e48729c399fa81468e5425c0a5b2a1ca1da86138"
+    },
+    "dankSoftwareDepot": {
+      "repo": "https://github.com/vinceecniv/DuxSoftwareDepot",
+      "commit": "482adfd948e205c6619930b818a80bbab40010e8"
+    },
+    "desktopScrim": {
+      "repo": "https://github.com/Octobersbest/dux-widget-dimmer",
+      "commit": "f9aff6c968278060603a257bc1408ed1d188076f"
+    },
+    "hoshiCalendar": {
+      "repo": "https://github.com/TheDoukiDrift/hoshiCalendar",
+      "commit": "34552e000e09d7f3e832a62693880f0fe1c5a522"
+    },
+    "localServices": {
+      "repo": "https://github.com/NyllRE/dms-plugins",
+      "path": "plugins/local-services",
+      "commit": "1cb3197c5740d0ff4d5284f2c98487fce698ffc1"
+    },
+    "materialWeather": {
+      "repo": "https://github.com/notsopreety/materialWeather",
+      "commit": "06d047c1f98c8f8248a440415eb9ff1d5fe1f49a"
+    },
+    "mediaPlayer": {
+      "repo": "https://github.com/arrifat346afs/mediaPlayer",
+      "commit": "d22e93a18850cf9ed5c6c3967cd75f223db5297b"
+    },
+    "modernClock": {
+      "repo": "https://github.com/beefsizzle/ModernClockDMS",
+      "commit": "0d11d9fb560547a2589d59e456598f7c94847bae"
+    },
+    "processList": {
+      "repo": "https://github.com/Mithgroth/dms-process-list",
+      "commit": "83711c4022b50674d1076f218d8a54a1e82873e6"
+    },
+    "pureLyricsPlus": {
+      "repo": "https://github.com/lung595/pureLyrics",
+      "commit": "2ba9777436a721209cf47656c14f0373c3f62cda"
+    },
+    "wallhavenCarousel": {
+      "repo": "https://github.com/alicercedigital/wallhaven-carousel",
+      "commit": "a2f61b2d0bfa6fb569cabb40d479c957111a5be7"
+    },
+    "windowFx": {
+      "repo": "https://github.com/satoshoe-dev/dms-window-fx",
+      "commit": "cb8bf444c57d4d2ce054ca270fc8a84a7a2c0fe3"
+    }
+  }
+}

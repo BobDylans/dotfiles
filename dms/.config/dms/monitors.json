@@ -1,0 +1,221 @@
+{
+  "version": 1,
+  "configurations": [
+    {
+      "id": "profile_1784897806106_otf0dwk",
+      "name": "ivan",
+      "outputs": {
+        "HKC OVERSEAS LIMITED G24H3SClassic 0000000000001": {
+          "mode": "1920x1080@60.000",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "scale": 1,
+          "transform": "Normal",
+          "vrr": false,
+          "disabled": false,
+          "niri": {}
+        },
+        "Lenovo Group Limited 0x89B2 Unknown": {
+          "mode": "2240x1400@60.002",
+          "position": {
+            "x": 3356,
+            "y": 38
+          },
+          "scale": 1.5,
+          "transform": "Normal",
+          "vrr": false,
+          "disabled": false,
+          "niri": {}
+        }
+      }
+    },
+    {
+      "id": "auto_adc70dc2",
+      "name": "",
+      "outputs": {
+        "Lenovo Group Limited 0x89B2 Unknown": {
+          "mode": "2240x1400@60.002",
+          "position": {
+            "x": 0,
+            "y": 28
+          },
+          "scale": 1.5,
+          "transform": "Normal",
+          "vrr": false,
+          "disabled": false,
+          "niri": {}
+        },
+        "HKC OVERSEAS LIMITED G24H3SClassic 0000000000001": {
+          "mode": "1920x1080@60.000",
+          "position": {
+            "x": 1713,
+            "y": 0
+          },
+          "scale": 1,
+          "transform": "Normal",
+          "vrr": false,
+          "disabled": false,
+          "niri": {}
+        }
+      }
+    },
+    {
+      "id": "auto_7a247a37",
+      "name": "",
+      "outputs": {
+        "Lenovo Group Limited 0x89B2 Unknown": {
+          "mode": "2240x1400@60.002",
+          "position": {
+            "x": 0,
+            "y": 28
+          },
+          "scale": 1.5,
+          "transform": "Normal",
+          "vrr": false,
+          "disabled": false,
+          "niri": {}
+        }
+      }
+    },
+    {
+      "id": "auto_774bfe48",
+      "name": "",
+      "outputs": {
+        "Lenovo Group Limited 0x89B2 Unknown": {
+          "mode": "2240x1400@60.002",
+          "position": {
+            "x": 2543,
+            "y": 114
+          },
+          "scale": 1.5,
+          "transform": "Normal",
+          "vrr": false,
+          "disabled": false,
+          "niri": {}
+        },
+        "Philips Consumer Electronics Company PHL 245B9 0x00001639": {
+          "mode": "2560x1440@59.951",
+          "position": {
+            "x": 0,
+            "y": 116
+          },
+          "scale": 1,
+          "transform": "Normal",
+          "vrr": false,
+          "disabled": false,
+          "niri": {}
+        }
+      }
+    },
+    {
+      "id": "auto_b3203501",
+      "name": "",
+      "outputs": {
+        "BOE 0x0931 Unknown": {
+          "mode": "2240x1400@60.002",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "scale": 1.5,
+          "transform": "Normal",
+          "vrr": false,
+          "disabled": false,
+          "niri": {}
+        }
+      }
+    },
+    {
+      "id": "auto_8ec01287",
+      "name": "",
+      "outputs": {
+        "Xiaomi Corporation Redmi Monitor 2804801629216": {
+          "mode": "1920x1080@60.000",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "scale": 1,
+          "transform": "Normal",
+          "vrr": false,
+          "disabled": false,
+          "niri": {}
+        },
+        "Lenovo Group Limited 0x89B2 Unknown": {
+          "mode": "2240x1400@60.002",
+          "position": {
+            "x": 1928,
+            "y": 62
+          },
+          "scale": 1.5,
+          "transform": "Normal",
+          "vrr": false,
+          "disabled": false,
+          "niri": {}
+        }
+      }
+    },
+    {
+      "id": "auto_dbd03686",
+      "name": "",
+      "outputs": {
+        "Lenovo Group Limited 0x89B2 Unknown": {
+          "mode": "2240x1400@60.002",
+          "position": {
+            "x": 0,
+            "y": 28
+          },
+          "scale": 1.5,
+          "transform": "Normal",
+          "vrr": false,
+          "disabled": false,
+          "niri": {}
+        },
+        "PNP(XXX) AAA Unknown": {
+          "mode": "1920x1080@60.000",
+          "position": {
+            "x": 1494,
+            "y": 0
+          },
+          "scale": 1,
+          "transform": "Normal",
+          "vrr": false,
+          "disabled": false,
+          "niri": {}
+        }
+      }
+    },
+    {
+      "id": "auto_66fb10d9",
+      "name": "",
+      "outputs": {
+        "Shenzhen KTC Technology Group 75 Monitor 0x00000001": {
+          "mode": "3840x2160@30.000",
+          "position": {
+            "x": 1494,
+            "y": 0
+          },
+          "scale": 1,
+          "transform": "Normal",
+          "vrr": false,
+          "disabled": false,
+          "niri": {}
+        },
+        "Lenovo Group Limited 0x89B2 Unknown": {
+          "mode": "2240x1400@60.002",
+          "position": {
+            "x": 0,
+            "y": 28
+          },
+          "scale": 1.5,
+          "transform": "Normal",
+          "vrr": false,
+          "disabled": false,
+          "niri": {}
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+diff --git a/ScrimDaemon.qml b/ScrimDaemon.qml
+index 6c2c208..759429e 100644
+--- a/ScrimDaemon.qml
++++ b/ScrimDaemon.qml
+@@ -39,6 +39,9 @@ Item {
+     }
+ 
+     function isOpen(panel) {
++        // 悬停触发的 popout 不压暗背景，点击固定打开的才压暗。
++        if (panel && panel.hoverDismissEnabled === true)
++            return false;
+         return panel && (panel.dashVisible === true
+             || panel.notificationHistoryVisible === true
+             || panel.shouldBeVisible === true || panel.isVisible === true);
+@@ -68,7 +71,8 @@ Item {
+             const host = hosts[key];
+             const controller = host?.islandController;
+             // Notifications and OSDs should not dim the desktop on arrival.
+-            if (controller?.expanded && !controller.notificationActive
++            if (controller?.expanded && !controller.hoverExpanded
++                    && !controller.notificationActive
+                     && !controller.systemActivityActive)
+                 result.push(host);
+         }

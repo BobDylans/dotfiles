@@ -1,0 +1,112 @@
+#!/usr/bin/env bash
+# noctalia-switch: 一键切换 DMS ↔ Noctalia shell
+# 用法：
+#   noctalia-switch start    切到 Noctalia（停 DMS，启用 Noctalia include，启动 noctalia）
+#   noctalia-switch stop     切回 DMS（停 Noctalia，恢复 DMS include，启动 DMS）
+#   noctalia-switch status   查看当前状态
+#
+# 原理：编辑 ~/.config/niri/config.kdl，注释/取消注释 dms/ 和 noctalia/ 的 include 行
+# 原则：DMS 始终可靠——切 Noctalia 前备份 config，出问题可 noctalia-switch stop 回滚
+
+set -euo pipefail
+
+CONFIG="$HOME/.config/niri/config.kdl"
+BACKUP="$HOME/.config/niri/config.kdl.noctalia-backup"
+
+status() {
+    if systemctl --user is-active --quiet dms.service 2>/dev/null; then
+        echo "当前 shell: DMS (dms.service active)"
+    elif pgrep -x noctalia >/dev/null 2>&1; then
+        echo "当前 shell: Noctalia (noctalia running)"
+    else
+        echo "当前 shell: 未检测到（可能都停了）"
+    fi
+    
+    # 检查 config.kdl 里哪个 include 块启用
+    if grep -q '^[[:space:]]*include "noctalia/binds.kdl"' "$CONFIG" 2>/dev/null; then
+        echo "config.kdl: Noctalia include 启用"
+    elif grep -q '^[[:space:]]*include "dms/binds.kdl"' "$CONFIG" 2>/dev/null; then
+        echo "config.kdl: DMS include 启用"
+    else
+        echo "config.kdl: 未知状态"
+    fi
+}
+
+switch_to_noctalia() {
+    echo "→ 切换到 Noctalia..."
+    
+    # 备份 config.kdl
+    cp "$CONFIG" "$BACKUP"
+    echo "  已备份 config.kdl → config.kdl.noctalia-backup"
+    
+    # 注释掉 dms/ 的 include 行（binds/windowrules/layout 等会冲突的）
+    # 用 sed 精确匹配 include "dms/..." 行，加 // 前缀
+    sed -i 's|^\(include "dms/\)|// \1|' "$CONFIG"
+    
+    # 取消注释 noctalia/ 的 include 行
+    sed -i 's|^// include "noctalia/\(.*\)"$|include "noctalia/\1"|' "$CONFIG"
+    
+    echo "  config.kdl 已更新（DMS include 注释，Noctalia include 启用）"
+    
+    # 停 DMS
+    systemctl --user stop dms.service 2>/dev/null || true
+    echo "  已停 dms.service"
+    
+    # 启动 Noctalia（后台，脱离脚本）
+    nohup noctalia >/dev/null 2>&1 &
+    echo "  已启动 noctalia"
+    
+    # 重启 fcitx5（确保继承新环境变量 GTK_IM_MODULE/QT_IM_MODULE）
+    pkill -x fcitx5 2>/dev/null || true
+    sleep 0.5
+    nohup fcitx5 -d >/dev/null 2>&1 &
+    echo "  已重启 fcitx5"
+    
+    # 重载 niri 配置
+    niri msg action reload 2>/dev/null || niri msg action reload-config 2>/dev/null || true
+    echo "  已重载 niri 配置"
+    
+    echo "✓ 已切到 Noctalia。回滚：noctalia-switch stop"
+}
+
+switch_to_dms() {
+    echo "→ 切换回 DMS..."
+    
+    # 停 Noctalia
+    pkill -x noctalia 2>/dev/null || true
+    echo "  已停 noctalia"
+    
+    # 恢复 config.kdl：取消注释 dms/，注释掉 noctalia/
+    sed -i 's|^// include "dms/\(.*\)"$|include "dms/\1"|' "$CONFIG"
+    sed -i 's|^\(include "noctalia/\)|// \1|' "$CONFIG"
+    echo "  config.kdl 已恢复（DMS include 启用，Noctalia 注释）"
+    
+    # 启动 DMS
+    systemctl --user start dms.service 2>/dev/null || true
+    echo "  已启动 dms.service"
+    
+    # 重启 fcitx5（确保 DMS session 环境一致）
+    pkill -x fcitx5 2>/dev/null || true
+    sleep 0.5
+    nohup fcitx5 -d >/dev/null 2>&1 &
+    echo "  已重启 fcitx5"
+    
+    # 重载 niri 配置
+    niri msg action reload 2>/dev/null || niri msg action reload-config 2>/dev/null || true
+    echo "  已重载 niri 配置"
+    
+    echo "✓ 已切回 DMS。"
+}
+
+case "${1:-status}" in
+    start)   switch_to_noctalia ;;
+    stop)    switch_to_dms ;;
+    status)  status ;;
+    *)
+        echo "用法: noctalia-switch {start|stop|status}"
+        echo "  start  切到 Noctalia（停 DMS）"
+        echo "  stop   切回 DMS（停 Noctalia）"
+        echo "  status 查看当前状态"
+        exit 1
+        ;;
+esac

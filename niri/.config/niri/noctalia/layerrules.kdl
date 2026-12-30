@@ -1,0 +1,37 @@
+// Noctalia layer 规则（壁纸固定 + 表面模糊）
+// 对应 Noctalia 文档 Option 2：固定壁纸，不随工作区滚动
+
+// 把 Noctalia 壁纸层放到 backdrop（固定不动）
+layer-rule {
+    match namespace="^noctalia-wallpaper"
+    place-within-backdrop true
+}
+
+// Noctalia 表面（bar/dock/panel/notification/osd）关闭 xray，模糊更真实
+layer-rule {
+    match namespace="^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd)$"
+    background-effect {
+        xray false
+    }
+}
+
+// Noctalia 窗口切换器
+layer-rule {
+    match namespace="noctalia-window-switcher"
+    background-effect {
+        blur true
+        xray false
+    }
+}
+
+// 透明工作区背景，让固定壁纸始终可见
+layout {
+    background-color "transparent"
+}
+
+// 关闭 overview 工作区阴影（固定壁纸模式下更干净）
+overview {
+    workspace-shadow {
+        off
+    }
+}

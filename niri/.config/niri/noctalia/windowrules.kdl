@@ -1,0 +1,15 @@
+// Noctalia 窗口规则
+// 这些规则只在 niri 层，不影响 DMS 运行
+
+// Noctalia 设置窗口浮动
+window-rule {
+    match app-id="dev.noctalia.Noctalia"
+    open-floating true
+    default-column-width { fixed 1080; }
+    default-window-height { fixed 920; }
+}
+
+// 允许 Noctalia 通知动作和窗口激活
+debug {
+    honor-xdg-activation-with-invalid-serial
+}

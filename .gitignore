@@ -121,7 +121,6 @@ __pycache__/
 /mimeapps/
 /pypr/
 /wireplumber/
-/niri/
 /hypr/
 /waybar/
 /dunst/
@@ -135,3 +134,20 @@ __pycache__/
 /kitty/.config/kitty/kitty_grab/
 /broot/.config/broot/skins/
 /pi-agent/.pi/agent/npm/package-lock.json
+
+# == DMS（只跟踪配置；插件源码/生成文件留本地）==
+/dms/.config/dms/plugins/
+/dms/.config/dms/profiles/
+/dms/.config/dms/firefox.css
+/dms/.config/dms/zen.css
+/dms/.config/dms/settings.json.bak*
+/dms/.config/dms/.changelog-*
+/dms/.config/dms/.firstlaunch
+
+# == DMS 自动生成的 niri 文件（由 DMS 设置重新生成）==
+/niri/.config/niri/dms/alttab.kdl
+/niri/.config/niri/dms/colors.kdl
+/niri/.config/niri/dms/cursor.kdl
+/niri/.config/niri/dms/layout.kdl
+/niri/.config/niri/dms/outputs.kdl
+/niri/.config/niri/dms/wpblur.kdl
