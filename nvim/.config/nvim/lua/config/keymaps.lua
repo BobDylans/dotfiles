@@ -36,3 +36,8 @@ vim.keymap.set("t", "<C-Left>", "<C-\\><C-n><C-w>h", { desc = "Go to left window
 vim.keymap.set("t", "<C-Down>", "<C-\\><C-n><C-w>j", { desc = "Go to down window" })
 vim.keymap.set("t", "<C-Up>", "<C-\\><C-n><C-w>k", { desc = "Go to up window" })
 vim.keymap.set("t", "<C-Right>", "<C-\\><C-n><C-w>l", { desc = "Go to right window" })
+
+-- Mapper 接口 ⇄ XML 双向跳转：Java 里跳到 id="方法名"，XML 里跳回接口方法
+vim.keymap.set("n", "<leader>mm", function()
+  require("config.mapper_jump").jump()
+end, { desc = "Mapper 接口/XML 互跳" })

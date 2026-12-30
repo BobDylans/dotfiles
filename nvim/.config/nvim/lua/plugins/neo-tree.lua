@@ -144,7 +144,7 @@ return {
         width = 32,
       },
       filesystem = {
-        group_empty_dirs = true,
+        group_empty_dirs = false,
         follow_current_file = { enabled = true },
         filtered_items = {
           hide_dotfiles = true,
